@@ -116,7 +116,7 @@ def duration_text(seconds: int) -> str:
 
 def offline_embed(ts: int, sources: List[str]) -> discord.Embed:
     embed = discord.Embed(
-        title="# 🖥️ __A KAIJU ATE THE SERVER AGAIN!?__ 🚫",
+        title="🖥️ __A KAIJU ATE THE SERVER AGAIN!?__ 🚫",
         description=(
             "We have detected a disconnection from the “Kaiju No. 8 The Game” services on our end, which may be due to maintenance...\n"
             "\n"
@@ -137,7 +137,7 @@ def offline_embed(ts: int, sources: List[str]) -> discord.Embed:
 
 def restored_embed(ts: int, now: int) -> discord.Embed:
     embed = discord.Embed(
-        title="# 🖥️ __SOMEONE HAVE THE NUMBER OF MONSTER SWEEPER?__ ✅",
+        title="🖥️ __SOMEONE HAVE THE NUMBER OF MONSTER SWEEPER?__ ✅",
         description=(
             "Check your platform's store for updates or to see if you have any pending data updates in-game.\n\n"
             f"**Downtime:** <t:{ts}:f> (<t:{ts}:R>)\n"
