@@ -218,8 +218,14 @@ class SaleScanner:
             folder = os.path.dirname(self.storage_file)
             if folder:
                 os.makedirs(folder, exist_ok=True)
-            with open(self.storage_file, "w", encoding="utf-8") as f:
+            # Atómico: el feed lee este archivo mientras el scanner escribe.
+            # Un JSON a medias se interpretaría como "la tienda se vació".
+            tmp = self.storage_file + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
                 json.dump(self.storage, f, ensure_ascii=False, indent=2)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, self.storage_file)
             count = len(self.storage.get("item_data") or {})
             log(f"DATABASE: [x{count} offers] SUCCESS!", "sale", show=False)
         except Exception as e:
